@@ -1,0 +1,459 @@
+/* Container chính */
+.danh-sach-don-hang-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  padding-top: 250px;
+}
+
+/* Banner header */
+.order-header-banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 20px;
+  margin-bottom: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.order-title {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.order-title i {
+  margin-right: 15px;
+  font-size: 2.2rem;
+}
+
+/* Wrapper cho danh sách */
+.orders-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Loading state */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: #667eea;
+}
+
+.spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #667eea;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Trạng thái không có đơn hàng */
+.no-orders {
+  background: white;
+  padding: 60px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.no-orders i {
+  font-size: 5rem;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.no-orders h2 {
+  color: #333;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.no-orders p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.btn-shop-now {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-shop-now:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+  color: white;
+  text-decoration: none;
+}
+
+/* Danh sách đơn hàng */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Card đơn hàng */
+.order-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Header của card */
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #dee2e6;
+}
+
+.order-info-left {
+  flex: 1;
+}
+
+.order-id {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.order-id i {
+  color: #667eea;
+  margin-right: 8px;
+}
+
+.order-date {
+  color: #6c757d;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.order-date i {
+  margin-right: 6px;
+}
+
+.order-info-right {
+  text-align: right;
+}
+
+.order-total {
+  margin-bottom: 10px;
+}
+
+.total-label {
+  display: block;
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.total-amount {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+/* Trạng thái đơn hàng */
+.order-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.order-status-badge i {
+  font-size: 0.8rem;
+}
+
+.order-status-badge.status-chờ-xử-lý {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.order-status-badge.status-đã-xử-lý {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.order-status-badge.status-đang-giao {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.order-status-badge.status-đã-giao {
+  background: #d4edda;
+  color: #155724;
+}
+
+.order-status-badge.status-đã-hủy {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+
+/* Nút xem chi tiết */
+.toggle-details-btn {
+  width: 100%;
+  padding: 15px;
+  background: white;
+  border: none;
+  border-top: 1px solid #e9ecef;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #667eea;
+  transition: all 0.3s ease;
+}
+
+.toggle-details-btn:hover {
+  background: #f8f9fa;
+  color: #764ba2;
+}
+
+.toggle-details-btn i {
+  transition: transform 0.3s ease;
+}
+
+.toggle-details-btn.expanded i {
+  transform: rotate(180deg);
+}
+
+/* Chi tiết đơn hàng */
+.order-details {
+  padding: 30px;
+  background: #f8f9fa;
+  border-top: 2px solid #e9ecef;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+.details-title {
+  color: #2c3e50;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.details-title i {
+  margin-right: 10px;
+  color: #667eea;
+}
+
+.no-details {
+  color: #6c757d;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+
+/* Bảng chi tiết */
+.details-table-wrapper {
+  overflow-x: auto;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.details-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.details-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.details-table tbody tr {
+  border-bottom: 1px solid #e9ecef;
+  transition: background 0.2s ease;
+}
+
+.details-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.details-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.details-table td {
+  padding: 15px;
+  color: #495057;
+}
+
+.quantity-badge {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.subtotal {
+  font-weight: 700;
+  color: #e74c3c;
+  font-size: 1.05rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .danh-sach-don-hang-container {
+    padding: 15px;
+    padding-top: 200px;
+  }
+
+  .order-title {
+    font-size: 1.8rem;
+  }
+
+  .order-card-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .order-info-left,
+  .order-info-right {
+    width: 100%;
+    text-align: left;
+  }
+
+  .order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .total-label {
+    display: inline;
+    margin: 0;
+  }
+
+  .total-amount {
+    display: inline;
+    font-size: 1.3rem;
+  }
+
+  /* Bảng responsive */
+  .details-table thead {
+    display: none;
+  }
+
+  .details-table,
+  .details-table tbody,
+  .details-table tr,
+  .details-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .details-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .details-table td {
+    text-align: right;
+    padding: 12px 15px;
+    position: relative;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .details-table td:last-child {
+    border-bottom: none;
+  }
+
+  .details-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    font-weight: 600;
+    color: #667eea;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-title {
+    font-size: 1.5rem;
+  }
+
+  .order-title i {
+    font-size: 1.3rem;
+  }
+
+  .btn-shop-now {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
